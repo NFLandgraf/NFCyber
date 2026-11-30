@@ -5,7 +5,7 @@ import csv
 import tifffile
 from pathlib import Path
 import matplotlib.pyplot as plt
-from scipy.ndimage import percentile_filter
+import scipy.ndimage 
 import pandas as pd
 from tqdm import tqdm
 
@@ -96,7 +96,7 @@ def get_trace_from_footprint(tif_path, footprint, footprint_threshold=0, chunk_s
 
     # calculates df/f from the weighted trace_raw
     trace_raw = trace_raw.astype(np.float32)
-    baseline_perc = percentile_filter(trace_raw, percentile=30, size=300, mode="nearest")
+    baseline_perc = scipy.ndimage.percentile_filter(trace_raw, percentile=30, size=300, mode="nearest")
     trace_dff = (trace_raw - baseline_perc) / baseline_perc
 
     return trace_raw, trace_dff, weights
